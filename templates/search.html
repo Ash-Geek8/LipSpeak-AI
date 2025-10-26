@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search Words</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(to right, #e0eafc, #cfdef3);
+            padding: 40px 20px;
+            color: #2c3e50;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        ul {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0;
+        }
+
+        li {
+            background: white;
+            margin: 12px 0;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+            transition: transform 0.2s ease;
+            cursor: pointer;
+        }
+
+        li:hover {
+            transform: translateY(-2px);
+        }
+
+        a {
+            text-decoration: none;
+            color: #3498db;
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: block;
+        }
+
+        a:hover {
+            color: #1d6fa5;
+        }
+
+        .video-container {
+            max-width: 800px;
+            margin: 30px auto;
+            text-align: center;
+            display: none; /* Initially hidden */
+        }
+
+        video {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .back-btn {
+            margin: 20px auto;
+            display: block;
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .back-btn:hover {
+            background-color: #1d6fa5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            a {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Available Reference Videos</h1>
+    
+    <!-- Video Search Page -->
+    <div id="searchPage">
+        <ul>
+            {% for video in videos %}
+            <li onclick="loadVideo('{{ video }}')">
+                <a href="javascript:void(0);">{{ video }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Video player container -->
+    <div id="videoContainer" class="video-container">
+        <button class="back-btn" onclick="showSearchPage()">Back to Search</button>
+        <video id="videoPlayer" controls>
+            <source id="videoSource" src="" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <script>
+        function loadVideo(videoName) {
+            // Hide the search page and show the video container
+            document.getElementById('searchPage').style.display = 'none';
+            const videoContainer = document.getElementById('videoContainer');
+            videoContainer.style.display = 'block';
+
+            // Set the video source to the selected video file
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoSource = document.getElementById('videoSource');
+            videoSource.src = '/static/reference_videos/' + videoName; // Update with actual video directory
+            videoPlayer.load();
+            videoPlayer.play();
+        }
+
+        function showSearchPage() {
+            // Hide the video container and show the search page again
+            document.getElementById('videoContainer').style.display = 'none';
+            document.getElementById('searchPage').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
